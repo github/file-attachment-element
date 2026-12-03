@@ -32,8 +32,8 @@ Publishing requires write access to the repository.
 
 ### Creating a release
 
-1. Run `npm version <version> --no-git-tag-version` to update the version in `package.json` and `package-lock.json`.
-2. Open a pull request with the version change and merge it into the default branch.
+1. Include a [changeset](.changeset/README.md) with each releasable change.
+2. Review and merge the automated **Release tracking** pull request when ready to release. It updates `package.json`, `package-lock.json`, and `CHANGELOG.md`.
 3. Create a GitHub release from the merged commit, using the new version as the tag (for example, `3.3.0`).
 4. Confirm that the [Publish workflow](https://github.com/github/file-attachment-element/actions/workflows/publish.yml) completes successfully. Creating the release triggers this workflow, which publishes the package to npm.
 
