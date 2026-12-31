@@ -91,6 +91,23 @@ describe('file-attachment', function () {
       document.body.innerHTML = ''
     })
 
+    it('keeps hover while dragging between children and clears it on exit', function () {
+      const first = document.createElement('span')
+      const second = document.createElement('span')
+      fileAttachment.append(first, second)
+      const dataTransfer = new DataTransfer()
+      dataTransfer.items.add(new File(['hubot'], 'test.txt', {type: 'text/plain'}))
+      first.dispatchEvent(new DragEvent('dragenter', {bubbles: true, dataTransfer}))
+      second.dispatchEvent(new DragEvent('dragenter', {bubbles: true, dataTransfer, relatedTarget: first}))
+      assert.isTrue(fileAttachment.hasAttribute('hover'))
+      first.dispatchEvent(new DragEvent('dragleave', {bubbles: true, dataTransfer, relatedTarget: second}))
+
+      assert.isTrue(fileAttachment.hasAttribute('hover'))
+
+      second.dispatchEvent(new DragEvent('dragleave', {bubbles: true, dataTransfer, relatedTarget: document.body}))
+      assert.isFalse(fileAttachment.hasAttribute('hover'))
+    })
+
     it('clears hover independently for multiple attachment elements', async function () {
       const other = document.createElement('file-attachment')
       document.body.append(other)

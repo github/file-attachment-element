@@ -87,15 +87,17 @@ function onDragenter(event: DragEvent) {
 
 // Unhighlight textarea and remove drop cursor.
 function onDragleave(event: DragEvent) {
+  event.stopPropagation()
+  event.preventDefault()
+
+  const target = event.currentTarget as Element
+  if (event.relatedTarget instanceof Node && target.contains(event.relatedTarget)) return
+
   if (event.dataTransfer) {
     event.dataTransfer.dropEffect = 'none'
   }
 
-  const target = event.currentTarget as Element
   target.removeAttribute('hover')
-
-  event.stopPropagation()
-  event.preventDefault()
 }
 
 function onDrop(event: DragEvent) {
